@@ -4,4 +4,9 @@
     <Project Path="Tyuiu.AbramenkoAS.Sprint6.Task0.V18.Test/Tyuiu.AbramenkoAS.Sprint6.Task0.V18.Test.csproj" />
     <Project Path="Tyuiu.AbramenkoAS.Sprint6.Task0.V18/Tyuiu.AbramenkoAS.Sprint6.Task0.V18.csproj" />
   </Folder>
+  <Folder Name="/Task1/">
+    <Project Path="Tyuiu.AbramenkoAS.Sprint6.Task1.V2.Lib/Tyuiu.AbramenkoAS.Sprint6.Task1.V2.Lib.csproj" Id="0fb69517-eb95-421e-bc27-83d1344d069f" />
+    <Project Path="Tyuiu.AbramenkoAS.Sprint6.Task1.V2.Test/Tyuiu.AbramenkoAS.Sprint6.Task1.V2.Test.csproj" Id="c5bb80ba-2d71-40d2-9c3c-8672a2363af1" />
+    <Project Path="Tyuiu.AbramenkoAS.Sprint6.Task1.V2/Tyuiu.AbramenkoAS.Sprint6.Task1.V2.csproj" Id="a8c7981c-322e-4d82-98a0-b4b5d37a5d1a" />
+  </Folder>
 </Solution>
