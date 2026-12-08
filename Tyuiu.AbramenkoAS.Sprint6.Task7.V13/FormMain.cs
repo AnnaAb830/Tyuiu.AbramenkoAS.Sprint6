@@ -25,13 +25,17 @@ namespace Tyuiu.AbramenkoAS.Sprint6.Task7.V13
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 filePath = openFileDialog.FileName;
-                matrix = ds.GetMatrix(filePath);
+
+                string[] lines = File.ReadAllLines(filePath);
+                if (lines.Length == 0) return;
+
+                lines = lines.Where(l => !string.IsNullOrWhiteSpace(l)).ToArray();
+
+                int rows = lines.Length;
+                int cols = lines[0].Split(';').Length;
 
                 dataGridViewIn_AAS.Rows.Clear();
                 dataGridViewIn_AAS.Columns.Clear();
-
-                int rows = matrix.GetLength(0);
-                int cols = matrix.GetLength(1);
 
                 for (int j = 0; j < cols; j++)
                 {
@@ -41,17 +45,21 @@ namespace Tyuiu.AbramenkoAS.Sprint6.Task7.V13
                 for (int i = 0; i < rows; i++)
                 {
                     dataGridViewIn_AAS.Rows.Add();
+                    string[] elements = lines[i].Split(';');
                     for (int j = 0; j < cols; j++)
                     {
-                        dataGridViewIn_AAS.Rows[i].Cells[j].Value = matrix[i, j].ToString();
+                        dataGridViewIn_AAS.Rows[i].Cells[j].Value = elements[j].Trim();
                     }
                 }
+
+                dataGridViewOut_AAS.Rows.Clear();
+                dataGridViewOut_AAS.Columns.Clear();
             }
         }
 
         private void buttonDone_AAS_Click(object sender, EventArgs e)
         {
-            if (matrix == null)
+            if (string.IsNullOrEmpty(filePath))
             {
                 MessageBox.Show("Сначала загрузите файл!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
